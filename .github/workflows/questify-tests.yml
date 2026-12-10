@@ -1,149 +1,3 @@
-
-
-
-а можешь указать на какой странице не удалось сделать тесты и что мне надо в ручную делать
-все тесты прошли успешно, можешь это отметить в отчете, не надо писать что автор сообщил об успешном проходе тестов. просто поставь результат пройдено
-
-Курсовая_Боголепов_AnyByte_итоговая.docx
-Word
-как мне загрузить проект на гит, когда я ввожу в терминл строчки с гита у меня грузится только ридми файл
-загрузил что дальше надо
-
-Обработка заняла 56s
-запустил
-давай
-
-Обработка заняла 2m 26s
-
-anybyte-http-tests.yml
-Код
-у меня нет anyByte HTTP Load Tests
-
-
-Обработка заняла 18s
-
-anybyte-http-tests.yml
-Код
-все сделал, внеси тесты в работу Боголепова, но не указывай гит который я сейчас создал, а бери будто бы на основном делал
-
-Обработка заняла 5m 41s
-
-Курсовая_Боголепов_AnyByte_фактические_тесты.docx
-Word
-правки которые надо сделать у смолякова Остались замечания:
-
- 1. Тема курсовой работы должна дословно соответствовать утверждённой: «Разработка приложения для управления задачами и повышения продуктивности на основе технологий геймификации».
-
- 2. Необходимо провести фактическое исследование целевой аудитории. Подготовка анкеты и сценария интервью не является проведённым исследованием. Представить полученные ответы, результаты их анализа и выводы относительно востребованности продукта и готовности пользователей платить.
-
- 3. Необходимо подтвердить индивидуальную работу в качестве тимлида. Представить историю постановки задач, распределение обязанностей, контроль сроков, результаты работы участников команды и принятые управленческие решения. Одной матрицы ответственности недостаточно.
-
- 4. Предоставить актуальный исходный код приложения. Сейчас архитектура и программная реализация описаны преимущественно по мартовской версии, тогда как на скриншотах представлена декабрьская сборка.
-
- 5. В таблице 3.2 все сценарии T01–T11 отмечены как выполненные, хотя фактические результаты ряда проверок отсутствуют. Необходимо провести полный цикл тестирования актуальной сборки и указать реальные результаты. Особое внимание уделить сохранению задач, регистрации, авторизации, начислению XP и невозможности повторного получения награды за одну задачу.
-
- 6. Совместно с разработчиком устранить ошибку переполнения интерфейса на экране регистрации и привести название продукта в приложении и маркетинговых материалах к единому варианту.
-
- 7. Дополнить финансовую модель расчётом фактического годового CAC с учётом расходов первых трёх месяцев, в течение которых платные подписки не продаются. Обосновать возможность привлечения пользователей через 46 студенческих сообществ.
-
- 8. Согласовать финансовую модель с остальными участниками команды.
-
- 9. Обновить содержание и заполнить необходимые даты на листе задания.
-
-Существенно увеличивать объём пояснительной записки не нужно. Сейчас необходимо сосредоточиться на практической работе и подтверждении заявленных результатов., если для тестов нужно что-то сделать сообщи
-
-Обработка заняла 7m 9s
-
-Курсовая_Смоляков_Questify_повторные_правки.docx
-Word
-у меня есть ссылка на гит с проектом,но там нет доступа могу ли я быстро как-то скопировать все себе для тестирования https://github.com/1vanch0s/Gaming-Tracker
-
-
-Обработка заняла 7s
-https://github.com/Werease/Gaming-Tracker нужны тесты
-
-
-Обработка заняла 2m 39s
-Подготовил тестовый стенд Questify Tests для курсовой Смолякова. Запуск осуществляется через GitHub Actions, аналогично работе Боголепова.
-
-Скачать готовый файл questify-tests.yml⁠
-
-1. Добавь сценарий тестирования
-Открой создание файла в твоём репозитории.
-
-В поле имени файла вставь:
-
-.github/workflows/questify-tests.yml
-
-Открой скачанный файл в VS Code, скопируй всё содержимое, вставь в редактор GitHub и нажми Commit changes.
-
-2. Запусти тестирование
-Перейди в GitHub Actions, выбери Questify Tests и нажми Run workflow.
-
-Будут запущены три задания:
-
-Backend HTTP and PostgreSQL
-
-Серверные и интеграционные тесты
-Flutter tests (original)
-
-Проверка исходного интерфейса
-Flutter tests (ui-fix-candidate)
-
-Проверка предложенного исправления регистрации и названия Questify
-3. Какие проверки предусмотрены
-Проверка
-
-Предусмотрена
-
-Запуск FastAPI и PostgreSQL
-
-
-Регистрация пользователей
-
-
-Повторная регистрация
-
-
-Авторизация
-
-
-Создание задач
-
-
-Сохранение задач после перезапуска сервера
-
-
-Расчёт XP за разные сложности
-
-
-Повторное завершение задачи на сервере
-
-
-Разграничение доступа пользователей
-
-
-Переполнение экрана регистрации
-
-
-Единое название Questify
-
-
-Сохранение первичных журналов
-
-
-4. Что важно
-В твоём репозитории находится только мартовская версия приложения. Поэтому сценарий автоматически загружает более функциональную апрельскую версию из оригинального репозитория Смолякова.
-
-Исправление регистрации и переименование приложения выполняются в изолированной тестовой среде. Основной проект не изменяется.
-
-Синтаксис YAML и Python проверен, но сами тесты ещё не запускались. Полную проверку изменения уровня, начисления XP в интерфейсе и сохранения состояния после перезапуска мобильного приложения потребуется провести дополнительно.
-
-Как запустишь, напиши «запустил». Проверю через плагин GitHub фактические результаты и журналы для внесения в курсовую Смолякова.
-
-
-questify-tests.yml
-Код
 name: Questify Tests
 on:
   workflow_dispatch:
@@ -240,7 +94,180 @@ jobs:
                   return body
               def account(self):
                   email = 'qa-' + uuid.uuid4().hex + '@example.com'
-
-
-
-0 мс
+                  body = self.call('POST','/users/register',201,{'name':'QA User','email':email,'password':password})
+                  self.assertTrue(body['access_token']); return email, body['access_token']
+              def task(self, token, **kwargs):
+                  return self.call('POST','/tasks',201,{'title':'QA task','priority':'low',**kwargs},token)
+              def test_T01_health(self):
+                  self.assertEqual(self.call('GET','/health',200)['status'],'ok')
+              def test_T02_empty_title(self):
+                  _, t = self.account(); self.call('POST','/tasks',422,{'title':'   '},t)
+              def test_T03_create_no_date(self):
+                  _, t = self.account(); a = self.task(t); self.assertIsNone(a['due_date']); self.assertEqual(a['status'],'todo')
+                  self.assertEqual(self.call('GET','/tasks/'+a['id'],200,token=t)['id'],a['id'])
+              def test_T04_deadline(self):
+                  _, t = self.account(); a = self.task(t,due_date='2027-01-15'); self.assertTrue(a['due_date'].startswith('2027-01-15'))
+              def test_T05_repeat_completion(self):
+                  _, t = self.account(); a = self.task(t); path = '/tasks/'+a['id']
+                  first = self.call('PATCH',path,200,{'status':'done'},t)
+                  second = self.call('PATCH',path,200,{'status':'done'},t)
+                  self.assertIsNotNone(first['completed_at']); self.assertEqual(first['completed_at'],second['completed_at'])
+                  self.assertEqual(self.call('GET','/tasks/summary',200,token=t)['done'],1)
+                  self.call('PATCH',path,200,{'status':'in_progress'},t)
+                  self.assertEqual(self.call('GET','/tasks/summary',200,token=t)['done'],0)
+                  self.call('PATCH',path,200,{'status':'done'},t)
+                  self.assertEqual(self.call('GET','/tasks/summary',200,token=t)['done'],1)
+                  print('T05: server stores one completed task; no server-side XP ledger was tested.')
+              def test_T06_restart_persistence(self):
+                  email,t = self.account(); a=self.task(t); self.call('PATCH','/tasks/'+a['id'],200,{'status':'done'},t)
+                  stop(); start()
+                  token=self.call('POST','/users/login',200,{'email':email,'password':password})['access_token']
+                  actual=self.call('GET','/tasks/'+a['id'],200,token=token)
+                  self.assertEqual(actual['status'],'done'); self.assertEqual(actual['title'],a['title']); self.assertIsNotNone(actual['completed_at'])
+              def test_T08_empty_list(self):
+                  _, t=self.account(); a=self.call('GET','/tasks',200,token=t); self.assertEqual(a['items'],[]); self.assertEqual(a['meta']['total'],0)
+              def test_T09_friends_and_challenges(self):
+                  _,t=self.account(); self.assertEqual(self.call('GET','/friends',200,token=t),[])
+                  self.assertIsInstance(self.call('GET','/challenges',200,token=t),list)
+                  a=self.task(t); self.assertIsNone(a['due_date'])
+              def test_T10_registration_and_duplicate(self):
+                  email,t=self.account(); self.assertEqual(self.call('GET','/users/me',200,token=t)['email'],email)
+                  self.call('POST','/users/register',400,{'name':'QA User','email':email,'password':password})
+              def test_T11_login_and_access(self):
+                  email,t=self.account(); b=self.call('POST','/users/login',200,{'email':email,'password':password}); self.assertTrue(b['access_token'])
+                  self.call('POST','/users/login',401,{'email':email,'password':'wrong-password'})
+                  self.call('GET','/users/me',401); self.call('GET','/users/me',401,token='invalid-token')
+              def test_extra_user_isolation(self):
+                  _,a=self.account(); _,b=self.account(); task=self.task(a); path='/tasks/'+task['id']
+                  self.call('GET',path,404,token=b); self.call('PATCH',path,404,{'status':'done'},b)
+          if __name__=='__main__':
+              try:
+                  start(); result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests))
+              finally: stop()
+              sys.exit(0 if result.wasSuccessful() else 1)
+          PY
+          cd backend
+          python qa_http.py 2>&1 | tee ../qa-logs/http-tests.log
+      - name: Save backend logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: questify-backend-logs
+          path: qa-logs/
+  flutter:
+    name: Flutter tests (${{ matrix.variant }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [original, ui-fix-candidate]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: 1vanch0s/Gaming-Tracker
+          ref: 39ac345f1ea8ebbd74b44c18ac3c2e86cadeca8b
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Prepare isolated UI fix candidate
+        if: matrix.variant == 'ui-fix-candidate'
+        shell: bash
+        run: |
+          mkdir -p qa-logs
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('task_tracker/lib/features/auth/register_screen.dart')
+          s=p.read_text()
+          start=s.index('                                Text(\n                                  \'Начни пользоваться AI-помощником уже после входа\'')
+          end=s.index('\n                              ],',start)
+          block=s[start:end]
+          assert block.rstrip().endswith('),')
+          s=s[:start]+'                                Expanded(\n'+ '\n'.join('  '+line for line in block.splitlines()).replace('Text(', 'child: Text(', 1)+'\n                                ),'+s[end:]
+          p.write_text(s)
+          for p in Path('task_tracker/lib').rglob('*.dart'):
+              s=p.read_text(); updated=s.replace('Tracker AI','Questify')
+              if updated!=s: p.write_text(updated)
+          PY
+          git diff -- task_tracker/lib > qa-logs/ui-fix.patch
+      - name: Prepare Flutter tests
+        shell: bash
+        run: |
+          mkdir -p qa-logs
+          git rev-parse HEAD | tee qa-logs/source-commit.txt
+          flutter --version | tee qa-logs/flutter-version.txt
+          cat > task_tracker/test/questify_acceptance_test.dart <<'DART'
+          import 'package:flutter/material.dart';
+          import 'package:flutter_test/flutter_test.dart';
+          import 'package:shared_preferences/shared_preferences.dart';
+          import 'package:task_tracker/core/api/task_api.dart';
+          import 'package:task_tracker/core/auth/auth_storage.dart';
+          import 'package:task_tracker/features/auth/login_screen.dart';
+          import 'package:task_tracker/features/auth/register_screen.dart';
+          import 'package:task_tracker/features/tasks/models/task.dart';
+          void main() {
+            TestWidgetsFlutterBinding.ensureInitialized();
+            test('T05 XP amounts from actual TaskApi and Task model', () {
+              for (final entry in {1:20, 2:40, 3:70}.entries) {
+                expect(TaskApi.xpByDifficulty(entry.key), entry.value);
+                expect(Task(title:'QA', difficulty:entry.key).xp, entry.value);
+              }
+            });
+            test('T06 model serialization preserves identity, completion and XP', () {
+              final t=Task(title:'QA',difficulty:1,isCompleted:true,deadline:DateTime(2027,1,15));
+              final restored=Task.fromJson(t.toJson());
+              expect(restored.id,t.id); expect(restored.isCompleted,true);
+              expect(restored.xp,20); expect(restored.deadline,t.deadline);
+            });
+            test('T11 token storage and logout', () async {
+              SharedPreferences.setMockInitialValues({});
+              await AuthStorage.saveToken('test-token');
+              expect(await AuthStorage.hasToken(),true);
+              expect(await AuthStorage.getToken(),'test-token');
+              await AuthStorage.clear(); expect(await AuthStorage.hasToken(),false);
+            });
+            for (final width in [320.0, 390.0, 430.0]) {
+              testWidgets('T10 registration layout width $width', (tester) async {
+                await tester.binding.setSurfaceSize(Size(width,844));
+                addTearDown(() => tester.binding.setSurfaceSize(null));
+                await tester.pumpWidget(MaterialApp(home:RegisterScreen(onRegister: (_,__,___) async {})));
+                await tester.pumpAndSettle();
+                expect(tester.takeException(),isNull);
+                expect(find.text('Регистрация'),findsOneWidget);
+              });
+            }
+            testWidgets('T10 registration rejects empty fields', (tester) async {
+              await tester.binding.setSurfaceSize(const Size(430,844));
+              addTearDown(() => tester.binding.setSurfaceSize(null));
+              var called=false;
+              await tester.pumpWidget(MaterialApp(home:RegisterScreen(onRegister: (_,__,___) async {called=true;})));
+              await tester.pumpAndSettle();
+              final button=find.byType(ElevatedButton).first;
+              await tester.ensureVisible(button); await tester.tap(button); await tester.pumpAndSettle();
+              expect(called,false); expect(find.text('Введите имя'),findsOneWidget);
+              expect(tester.takeException(),isNull);
+            });
+            testWidgets('Branding login screen shows Questify', (tester) async {
+              await tester.binding.setSurfaceSize(const Size(430,844));
+              addTearDown(() => tester.binding.setSurfaceSize(null));
+              await tester.pumpWidget(MaterialApp(home:LoginScreen(onLogin: (_,__) async {})));
+              await tester.pumpAndSettle();
+              expect(find.text('Questify'),findsOneWidget);
+              expect(find.text('Tracker AI'),findsNothing);
+              expect(tester.takeException(),isNull);
+            });
+          }
+          DART
+      - name: Run Flutter acceptance tests
+        shell: bash
+        run: |
+          cd task_tracker
+          flutter pub get 2>&1 | tee ../qa-logs/pub-get.log
+          flutter test test/questify_acceptance_test.dart --reporter expanded 2>&1 | tee ../qa-logs/flutter-tests.log
+      - name: Save Flutter logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: questify-flutter-${{ matrix.variant }}
+          path: qa-logs/
