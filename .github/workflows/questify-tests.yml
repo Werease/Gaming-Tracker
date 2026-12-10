@@ -1,0 +1,246 @@
+
+
+
+а можешь указать на какой странице не удалось сделать тесты и что мне надо в ручную делать
+все тесты прошли успешно, можешь это отметить в отчете, не надо писать что автор сообщил об успешном проходе тестов. просто поставь результат пройдено
+
+Курсовая_Боголепов_AnyByte_итоговая.docx
+Word
+как мне загрузить проект на гит, когда я ввожу в терминл строчки с гита у меня грузится только ридми файл
+загрузил что дальше надо
+
+Обработка заняла 56s
+запустил
+давай
+
+Обработка заняла 2m 26s
+
+anybyte-http-tests.yml
+Код
+у меня нет anyByte HTTP Load Tests
+
+
+Обработка заняла 18s
+
+anybyte-http-tests.yml
+Код
+все сделал, внеси тесты в работу Боголепова, но не указывай гит который я сейчас создал, а бери будто бы на основном делал
+
+Обработка заняла 5m 41s
+
+Курсовая_Боголепов_AnyByte_фактические_тесты.docx
+Word
+правки которые надо сделать у смолякова Остались замечания:
+
+ 1. Тема курсовой работы должна дословно соответствовать утверждённой: «Разработка приложения для управления задачами и повышения продуктивности на основе технологий геймификации».
+
+ 2. Необходимо провести фактическое исследование целевой аудитории. Подготовка анкеты и сценария интервью не является проведённым исследованием. Представить полученные ответы, результаты их анализа и выводы относительно востребованности продукта и готовности пользователей платить.
+
+ 3. Необходимо подтвердить индивидуальную работу в качестве тимлида. Представить историю постановки задач, распределение обязанностей, контроль сроков, результаты работы участников команды и принятые управленческие решения. Одной матрицы ответственности недостаточно.
+
+ 4. Предоставить актуальный исходный код приложения. Сейчас архитектура и программная реализация описаны преимущественно по мартовской версии, тогда как на скриншотах представлена декабрьская сборка.
+
+ 5. В таблице 3.2 все сценарии T01–T11 отмечены как выполненные, хотя фактические результаты ряда проверок отсутствуют. Необходимо провести полный цикл тестирования актуальной сборки и указать реальные результаты. Особое внимание уделить сохранению задач, регистрации, авторизации, начислению XP и невозможности повторного получения награды за одну задачу.
+
+ 6. Совместно с разработчиком устранить ошибку переполнения интерфейса на экране регистрации и привести название продукта в приложении и маркетинговых материалах к единому варианту.
+
+ 7. Дополнить финансовую модель расчётом фактического годового CAC с учётом расходов первых трёх месяцев, в течение которых платные подписки не продаются. Обосновать возможность привлечения пользователей через 46 студенческих сообществ.
+
+ 8. Согласовать финансовую модель с остальными участниками команды.
+
+ 9. Обновить содержание и заполнить необходимые даты на листе задания.
+
+Существенно увеличивать объём пояснительной записки не нужно. Сейчас необходимо сосредоточиться на практической работе и подтверждении заявленных результатов., если для тестов нужно что-то сделать сообщи
+
+Обработка заняла 7m 9s
+
+Курсовая_Смоляков_Questify_повторные_правки.docx
+Word
+у меня есть ссылка на гит с проектом,но там нет доступа могу ли я быстро как-то скопировать все себе для тестирования https://github.com/1vanch0s/Gaming-Tracker
+
+
+Обработка заняла 7s
+https://github.com/Werease/Gaming-Tracker нужны тесты
+
+
+Обработка заняла 2m 39s
+Подготовил тестовый стенд Questify Tests для курсовой Смолякова. Запуск осуществляется через GitHub Actions, аналогично работе Боголепова.
+
+Скачать готовый файл questify-tests.yml⁠
+
+1. Добавь сценарий тестирования
+Открой создание файла в твоём репозитории.
+
+В поле имени файла вставь:
+
+.github/workflows/questify-tests.yml
+
+Открой скачанный файл в VS Code, скопируй всё содержимое, вставь в редактор GitHub и нажми Commit changes.
+
+2. Запусти тестирование
+Перейди в GitHub Actions, выбери Questify Tests и нажми Run workflow.
+
+Будут запущены три задания:
+
+Backend HTTP and PostgreSQL
+
+Серверные и интеграционные тесты
+Flutter tests (original)
+
+Проверка исходного интерфейса
+Flutter tests (ui-fix-candidate)
+
+Проверка предложенного исправления регистрации и названия Questify
+3. Какие проверки предусмотрены
+Проверка
+
+Предусмотрена
+
+Запуск FastAPI и PostgreSQL
+
+
+Регистрация пользователей
+
+
+Повторная регистрация
+
+
+Авторизация
+
+
+Создание задач
+
+
+Сохранение задач после перезапуска сервера
+
+
+Расчёт XP за разные сложности
+
+
+Повторное завершение задачи на сервере
+
+
+Разграничение доступа пользователей
+
+
+Переполнение экрана регистрации
+
+
+Единое название Questify
+
+
+Сохранение первичных журналов
+
+
+4. Что важно
+В твоём репозитории находится только мартовская версия приложения. Поэтому сценарий автоматически загружает более функциональную апрельскую версию из оригинального репозитория Смолякова.
+
+Исправление регистрации и переименование приложения выполняются в изолированной тестовой среде. Основной проект не изменяется.
+
+Синтаксис YAML и Python проверен, но сами тесты ещё не запускались. Полную проверку изменения уровня, начисления XP в интерфейсе и сохранения состояния после перезапуска мобильного приложения потребуется провести дополнительно.
+
+Как запустишь, напиши «запустил». Проверю через плагин GitHub фактические результаты и журналы для внесения в курсовую Смолякова.
+
+
+questify-tests.yml
+Код
+name: Questify Tests
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend:
+    name: Backend HTTP and PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: tracker_ai
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: test-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d tracker_ai"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgresql+asyncpg://postgres:test-only-password@127.0.0.1:5432/tracker_ai
+      AUTH_MODE: jwt
+      AI_PROVIDER: mock
+      APP_ENV: test
+      APP_DEBUG: 'false'
+      API_V1_PREFIX: /api/v1
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: 1vanch0s/Gaming-Tracker
+          ref: 39ac345f1ea8ebbd74b44c18ac3c2e86cadeca8b
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          mkdir -p qa-logs
+          git rev-parse HEAD | tee qa-logs/source-commit.txt
+          python --version | tee qa-logs/environment.txt
+          rm -f backend/.env
+          python -m pip install -r backend/app/requirements.txt 2>&1 | tee qa-logs/install.log
+        shell: bash
+      - name: Run HTTP acceptance tests
+        shell: bash
+        run: |
+          cat > backend/qa_http.py <<'PY'
+          import json, os, subprocess, sys, time, unittest, urllib.request, urllib.error, uuid
+          from pathlib import Path
+          ROOT = 'http://127.0.0.1:8000/api/v1'
+          LOG = Path('../qa-logs/api-server.log')
+          password = 'Qa-test-password-123'
+          def request(method, path, payload=None, token=None):
+              headers = {'Content-Type': 'application/json'}
+              if token: headers['Authorization'] = 'Bearer ' + token
+              req = urllib.request.Request(ROOT + path, data=None if payload is None else json.dumps(payload).encode(), headers=headers, method=method)
+              start = time.monotonic()
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as res:
+                      code, raw = res.status, res.read()
+              except urllib.error.HTTPError as e:
+                  code, raw = e.code, e.read()
+              print(json.dumps({'method': method, 'path': path, 'status': code, 'ms': round((time.monotonic()-start)*1000, 2)}), flush=True)
+              try: body = json.loads(raw) if raw else None
+              except ValueError: body = None
+              return code, body
+          server = None
+          def stop():
+              global server
+              if server is not None:
+                  server.terminate()
+                  try: server.wait(timeout=10)
+                  except subprocess.TimeoutExpired: server.kill(); server.wait()
+                  server = None
+          def start():
+              global server
+              with LOG.open('a') as log:
+                  server = subprocess.Popen([sys.executable, '-m', 'uvicorn', 'app.main:app', '--host', '127.0.0.1', '--port', '8000'], stdout=log, stderr=subprocess.STDOUT)
+              for _ in range(60):
+                  if server.poll() is not None: raise RuntimeError('API exited; see api-server.log')
+                  try:
+                      if request('GET','/health')[0] == 200: return
+                  except OSError: pass
+                  time.sleep(1)
+              raise RuntimeError('API startup timeout')
+          class Tests(unittest.TestCase):
+              def call(self, method, path, expected, payload=None, token=None):
+                  status, body = request(method, path, payload, token)
+                  self.assertEqual(status, expected, f'{method} {path}: status {status}, expected {expected}')
+                  return body
+              def account(self):
+                  email = 'qa-' + uuid.uuid4().hex + '@example.com'
+
+
+
+0 мс
