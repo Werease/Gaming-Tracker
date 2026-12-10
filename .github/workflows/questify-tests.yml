@@ -178,17 +178,43 @@ jobs:
           mkdir -p qa-logs
           python3 - <<'PY'
           from pathlib import Path
-          p=Path('task_tracker/lib/features/auth/register_screen.dart')
-          s=p.read_text()
-          start=s.index('                                Text(\n                                  \'Начни пользоваться AI-помощником уже после входа\'')
-          end=s.index('\n                              ],',start)
-          block=s[start:end]
-          assert block.rstrip().endswith('),')
-          s=s[:start]+'                                Expanded(\n'+ '\n'.join('  '+line for line in block.splitlines()).replace('Text(', 'child: Text(', 1)+'\n                                ),'+s[end:]
-          p.write_text(s)
+          import re
+
+          base = Path('task_tracker/lib/features/auth')
+
+          def wrap_text(s, label, kind):
+              # Match the Text widget's own closing delimiter by its indentation.
+              pat = re.compile(r"(?m)^([ ]+)Text\(\n[ ]+'" + re.escape(label) + r"',\n.*?^\1\),", re.S | re.M)
+              def replacement(m):
+                  indent = m.group(1)
+                  block = m.group(0).splitlines()
+                  block[0] = block[0].replace('Text(', 'child: Text(', 1)
+                  if kind == 'expanded':
+                      return indent + 'Expanded(\n' + '\n'.join('  ' + line for line in block) + '\n' + indent + '),'
+                  return (indent + 'Flexible(\n' + indent + '  child: FittedBox(\n' + indent + '    fit: BoxFit.scaleDown,\n' + '\n'.join('    ' + line for line in block) + '\n' + indent + '  ),\n' + indent + '),')
+              s, n = pat.subn(replacement, s)
+              assert n == 1, (label, n)
+              return s
+
+          for filename, hint, footer, button in [
+              ('register_screen.dart', 'Начни пользоваться AI-помощником уже после входа', 'Уже есть аккаунт?', 'Зарегистрироваться'),
+              ('login_screen.dart', 'Быстрый вход в твой AI-трекер задач', 'Нет аккаунта?', 'Войти'),
+          ]:
+              p = base / filename
+              s = p.read_text()
+              s = wrap_text(s, hint, 'expanded')
+              s = wrap_text(s, button, 'fit')
+              # The footer may flow onto two lines rather than overflowing a Row.
+              pat = re.compile(r"(?m)^([ ]+)Row\(\n([ ]+)mainAxisAlignment: MainAxisAlignment.center,\n([ ]+)children: \[\n[ ]+Text\(\n[ ]+'" + re.escape(footer) + r"',")
+              s, n = pat.subn(lambda m: m.group(0).replace('Row(', 'Wrap(', 1).replace('mainAxisAlignment: MainAxisAlignment.center,', 'alignment: WrapAlignment.center,\n' + m.group(2) + 'crossAxisAlignment: WrapCrossAlignment.center,'), s)
+              assert n == 1, (footer, n)
+              p.write_text(s)
+
           for p in Path('task_tracker/lib').rglob('*.dart'):
-              s=p.read_text(); updated=s.replace('Tracker AI','Questify')
-              if updated!=s: p.write_text(updated)
+              s = p.read_text()
+              updated = s.replace('Tracker AI', 'Questify')
+              if updated != s:
+                  p.write_text(updated)
           PY
           git diff -- task_tracker/lib > qa-logs/ui-fix.patch
       - name: Prepare Flutter tests
